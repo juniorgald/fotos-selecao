@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: fotos_db
+    environment:
+      POSTGRES_USER: fotos
+      POSTGRES_PASSWORD: fotos
+      POSTGRES_DB: fotos
+    ports:
+      - "5432:5432"
+    volumes:
+      - fotos_data:/var/lib/postgresql/data
+volumes:
+  fotos_data:
